@@ -12,6 +12,7 @@ all: test figures
 	uv pip install -q --python $(PY) -r requirements.lock
 	touch $@
 
+# frozen input, rebuilt only if missing (see sim/apodizer.py)
 data/apodizer.npz: | .venv/ok
 	$(PY) -m sim.apodizer
 

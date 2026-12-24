@@ -3,6 +3,8 @@
 Convex problem: keep the apodiser as close to fully open as possible while minimising the diffracted
 starlight left in a 2.6-10.2 lambda/D annulus over the 10% band. Same family of idea as an apodised-pupil
 Lyot / shaped-pupil coronagraph; it is NOT any flight mask.
+The stored file is a frozen input: it was made before the seed below was fixed, and the registered results use it.
+A redesign differs by about 1e-5 in transmission, which is enough to change single dark holes by up to 23%.
 """
 import sys
 import numpy as np, torch
@@ -28,6 +30,7 @@ def design(weight=1e5, n=1500, lyot=None):
             s = s + (torch.abs((c @ E @ c.T)[ann]) ** 2).mean() / pk ** 2
         return s / len(sysm) * weight + ((P - A) ** 2).mean(), s / len(sysm)
     # step from a power iteration on the Hessian
+    torch.manual_seed(0)
     v = torch.randn_like(P)
     for _ in range(25):
         v = (v / v.norm()).requires_grad_(True)
@@ -48,5 +51,6 @@ def design(weight=1e5, n=1500, lyot=None):
 
 if __name__ == '__main__':
     A, c = design()
-    np.savez_compressed('data/apodizer.npz', A=A.astype(np.float32))
+    out = sys.argv[1] if len(sys.argv) > 1 else 'data/apodizer.npz'
+    np.savez_compressed(out, A=A.astype(np.float32))
     print('apodiser: mean annulus intensity (open-pupil peak units)', c, 'transmission', A.sum() / O.PUPIL.sum())
