@@ -83,7 +83,7 @@ def psf():
     ims = [d['open']['star'] + P, d['flat']['star'] + P, d['target']['star'] + P]
     fig, axs = plt.subplots(1, 3, figsize=SIZE)
     head(fig, 'Same star, same planet: only the last picture shows it',
-         'Public simulator of Roman's coronagraph, no camera noise. The planet is ten million times fainter than its star. Each panel has its own scale')
+         'Public Roman simulator (corgisim), no camera noise. Planet ten million times fainter. Each panel has its own scale')
     names = ['No mask', 'Mask, mirrors at rest', 'Mask, mirrors digging']
     e = 26 * 21.8 / 1000
     y, x = np.unravel_index(P.argmax(), P.shape)
