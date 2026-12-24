@@ -33,6 +33,7 @@ The two agree that the raw contrast is a few times 1e-8. That is partly a coinci
 * The detection table uses a false alarm rate of 1 in 1,000 **per tested position**. The requirement uses 5 sigma, about 3 in 10 million for Gaussian noise. The table is therefore easier than Roman's test and the two must not be compared cell by cell.
 * The threshold comes from 40,000 planet-free simulations. A real observer does not have those. The tails are heavier than Gaussian: the 1 in 1,000 threshold sits at 5.2 to 5.9 sigma at 3 lambda/D, near 3.9 at 6 and near 3.6 at 9. Gaussian noise would give 3.1.
 * Only 16 different dark holes stand behind the grid. The intervals cover counting error, not the spread between optical systems.
+* **The 3 lambda/D column at 1e-7 is fragile.** We rebuilt everything with a mask that differed by one part in 100,000. Of 75 cells, 71 moved by 5 points or less. But the 1 hour cell went from 4% to 36% and the 3 hour cell from 31% to 84%, because one bright dark hole sets the threshold there. Also, 1e-8 at 9 lambda/D and 10 hours went from 56% to 45%. Do not quote these cells as precise numbers. The shape of the map did not change.
 * One of the 16 holes is about twice as bright as the others and contributes to those tails. It was kept.
 
 ## Limits of the neural network test
@@ -42,5 +43,7 @@ The two agree that the raw contrast is a few times 1e-8. That is partly a coinci
 * At home it finds 14% of planets at 1 false alarm in 1,000, against 2% for the matched filter. With new speckle statistics both areas under the curve fall to about 0.79, and the network's false alarms at the frozen threshold rise 4.6 times, against 1.5 times for the matched filter. The filter still finds fewer planets. The network is ahead on detections and behind on keeping its promise about false alarms.
 
 ## Limits of the end-to-end official case
+
+The first corgisim tutorial (`tutorial1_corgisim.ipynb`) also ran from start to end, as a script. The other notebooks and the Data Challenge did not.
 
 One planet at the requirement level (1e-7), 6.9 lambda/D, 500 s on the target. Steps used from corgidrp: bias subtraction and the photon counting estimator. Subtraction and statistics are ours. We did **not** run the full corgidrp L1 to L4 recipes, which need calibration files that are not bundled. The two stars differ only by 50 pm of focus and 50 pm of astigmatism (assumption), with no drift inside a visit, so the result is optimistic. One realisation, so the 6.8 sigma has its own scatter.

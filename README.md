@@ -41,7 +41,7 @@ corgidrp creates a small configuration folder, `~/.corgidrp`, the first time it 
 
 Python 3.12. Everything else is pinned in `requirements.lock` and `planA/requirements.lock`.
 
-Of the community material, only corgisim's installation test was run. The tutorial notebooks and the Data Challenge were not.
+Of the community material, corgisim's installation test and its first tutorial (`examples/tutorial1_corgisim.ipynb`, cells exported to a script) were run, both without errors. The other notebooks and the Data Challenge were not.
 
 ## Predictions
 
