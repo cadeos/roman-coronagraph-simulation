@@ -130,7 +130,7 @@ def hole():
 def heat():
     g = R('detect')['cells']; seps = [3., 6., 9.]; cs = [1e-7, 3e-8, 1e-8, 3e-9, 1e-9]
     fig, axs = plt.subplots(1, 3, figsize=SIZE, sharey=True)
-    head(fig, 'Waiting longer pays only if the speckles keep changing',
+    head(fig, 'Waiting longer pays well only if the speckles keep changing',
          'Planets found in the simplified model, %. Two numbers: 95% range, where it is wider than 20 points')
     for a, (h, t) in zip(axs, (('10h', '10 hours'), ('100h frozen', '100 h, speckles repeat'), ('100h ongoing', '100 h, speckles change'))):
         C = [[next(c for c in g if (c['case'], c['sep'], c['contrast']) == (h, q, k)) for q in seps] for k in cs]
