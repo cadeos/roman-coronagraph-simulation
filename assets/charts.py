@@ -83,7 +83,7 @@ def psf():
     ims = [d['open']['star'] + P, d['flat']['star'] + P, d['target']['star'] + P]
     fig, axs = plt.subplots(1, 3, figsize=SIZE)
     head(fig, 'Same star, same planet: only the last picture shows it',
-         'Official Roman simulator (corgisim), noiseless. The planet is ten million times fainter than its star. Each panel has its own scale')
+         'Public simulator of Roman's coronagraph, no camera noise. The planet is ten million times fainter than its star. Each panel has its own scale')
     names = ['No mask', 'Mask, mirrors at rest', 'Mask, mirrors digging']
     e = 26 * 21.8 / 1000
     y, x = np.unravel_index(P.argmax(), P.shape)
@@ -111,7 +111,7 @@ def hole_frame(ims, h, i, last):
     b = fig.add_axes([.56, .13, .41, .66])
     b.plot(range(len(h)), h, color=GRID, lw=2.4); b.plot(range(i + 1), h[:i + 1], color=BLUE); b.plot(i, h[i], 'o', ms=11, color=BLUE, mec='white', mew=2)
     b.set_yscale('log'); b.set_ylim(1e-8, 1e-5); logaxis(b.yaxis); b.set_xlabel('correction number'); b.set_xlim(-.6, len(h) - .4)
-    b.text(0, 1.03, 'mean starlight left in the hole', transform=b.transAxes, color=SOFT, fontsize=14)
+    b.text(0, 1.03, 'mean starlight left in the hole, as a fraction of the star peak', transform=b.transAxes, color=SOFT, fontsize=14)
     b.annotate(p10(h[i]) if i else '3×10⁻⁶', (i, h[i]), xytext=(0, 14), textcoords='offset points', fontsize=16, color=INK, ha='left' if i < 12 else 'right')
     return fig
 
@@ -128,21 +128,22 @@ def hole():
 
 # 4 ------------------------------------------------------------------ detection probability heatmap
 def heat():
-    g = R('grid'); H = [1., 10., 100.]; seps = [3., 6., 9.]; cs = [1e-7, 3e-8, 1e-8, 3e-9, 1e-9]
+    g = R('detect')['cells']; seps = [3., 6., 9.]; cs = [1e-7, 3e-8, 1e-8, 3e-9, 1e-9]
     fig, axs = plt.subplots(1, 3, figsize=SIZE, sharey=True)
-    head(fig, 'Ten times more exposure does not buy ten times fainter planets',
-         'Chance of detection in the simplified model, %. False alarm rate 1 in 1,000 per tested position')
-    for a, h in zip(axs, H):
-        M = np.array([[next(c['p'] for c in g['cells'] if (c['hours'], c['sep'], c['contrast']) == (h, s, k)) for s in seps] for k in cs])
+    head(fig, 'Waiting longer pays only if the speckles keep changing',
+         'Planets found in the simplified model, %. Two numbers: 95% range, where it is wider than 20 points')
+    for a, (h, t) in zip(axs, (('10h', '10 hours'), ('100h frozen', '100 h, speckles repeat'), ('100h ongoing', '100 h, speckles change'))):
+        C = [[next(c for c in g if (c['case'], c['sep'], c['contrast']) == (h, q, k)) for q in seps] for k in cs]
+        M = np.array([[c['p'] for c in r] for r in C])
         a.imshow(M, cmap=SEQ, vmin=0, vmax=1, aspect='auto'); a.grid(False)
         for i in range(5):
             for j in range(3):
-                v = 100 * M[i, j]
-                a.text(j, i, '<1' if v < 1 else f'{v:.0f}', ha='center', va='center', fontsize=17, color='white' if M[i, j] > .5 else INK)
+                c = C[i][j]; v, lo, hi = (100 * c[q] for q in ('p', 'lo', 'hi')); wide = hi - lo > 20
+                a.text(j, i, f'{lo:.0f} to {hi:.0f}' if wide else '<1' if v < 1 else f'{v:.0f}', ha='center', va='center', fontsize=13.5 if wide else 17, color='white' if M[i, j] > .5 else INK)
         a.set_xticks(range(3), ['3', '6', '9']); a.set_yticks(range(5), [p10(c) for c in cs]); a.tick_params(length=0)
         a.set_xticks(np.arange(.5, 2), minor=True); a.set_yticks(np.arange(.5, 4), minor=True); a.grid(which='minor', color='white', lw=3); a.tick_params(which='minor', length=0)
         [s.set_visible(False) for s in a.spines.values()]
-        a.set_title(f'{h:.0f} hour' + ('s' if h > 1 else ''), loc='left', fontsize=16, color=INK)
+        a.set_title(t, loc='left', fontsize=16, color=INK)
     axs[1].set_xlabel('distance from the star, in units of λ/D'); axs[0].set_ylabel('planet to star flux ratio')
     fig.subplots_adjust(.1, .12, .97, .79, wspace=.06); save(fig, 'fig-04-detection-probability', None)
 
@@ -150,9 +151,9 @@ def heat():
 # 5 ------------------------------------------------------------------ ROC
 def roc():
     d = R('cnn')['results']; fig, axs = plt.subplots(1, 2, figsize=SIZE, sharey=True)
-    head(fig, 'The neural network wins at home, and both methods lose abroad',
+    head(fig, 'In a fair match, the neural network does not beat the classic',
          'Planets at 10⁻⁸, 10 hours, simplified model. Up and to the left is better')
-    for a, (k, t) in zip(axs, (('in distribution', 'Same speckles as in training'), ('out of distribution', 'Speckles never seen in training'))):
+    for a, (k, t) in zip(axs, (('in distribution', 'Same kind of speckles as in training'), ('out of distribution', 'A new and stronger kind of speckles'))):
         for m, c in (('CNN', BLUE), ('matched filter', ORANGE)):
             f, y = np.array(d[k][m]['fpr']), np.array(d[k][m]['tpr'])
             a.plot(f, y, color=c, label={'CNN': 'small neural network', 'matched filter': 'classical matched filter'}[m])
@@ -207,7 +208,7 @@ def support():
     ax.set_yscale('log'); logaxis(ax.yaxis); ax.set_xlim(0, 37); ax.set_xticks([0, 5, 10, 15, 20]); ax.set_xlabel('correction number (best so far)'); ax.set_ylabel('contrast')
     save(fig, 'support/step-04-floor')
 
-    g = R('snr_time')['curves']; fig, ax = new('More time helps until the speckles take over', 'Simplified model at 7 λ/D around a V = 5 star. Solid: with the speckle floor. Thin: photons only')
+    g = R('snr_time')['curves']; fig, ax = new('If the speckles repeat, more time stops helping', 'Simplified model at 7 λ/D around a V = 5 star. Solid: speckles repeat. Thin: photons only')
     for k, c in ((1e-7, BLUE), (1e-8, ORANGE), (1e-9, AQUA)):
         for q in g:
             if q['contrast'] == k:
@@ -221,18 +222,18 @@ def support():
     fig, ax = new('Subtracting a reference star buys most of the depth', 'Simplified model, 10 hours, 5 sigma limits with the small sample correction')
     for k, col, l in (('raw', BLUE, 'no subtraction'), ('adi', AQUA, 'roll subtraction (ADI)'), ('klip', ORANGE, 'reference star (KLIP)')):
         ax.plot(c['sep'], f * np.array(c[k]), color=col, label=l)
-    a = R('planA')['contrast_curve']; ax.plot(a['sep'], a['five_sigma_mawet'], color=INK, lw=1.6, label='official simulator, 500 seconds, no drift during a visit')
+    a = R('planA')['contrast_curve']; ax.plot(a['sep'], a['five_sigma_mawet'], color=INK, lw=1.6, label='public Roman simulator, 500 seconds, no drift during a visit')
     ax.plot([6, 9], [1e-7] * 2, color=SOFT, lw=4); ax.text(9.05, 1e-7, 'requirement', fontsize=13, va='center')
     ax.set_yscale('log'); logaxis(ax.yaxis); ax.set_xlim(3, 10); ax.legend(loc='upper right', fontsize=13); ax.set_xlabel('distance from the star, λ/D'); ax.set_ylabel('faintest planet / star'); save(fig, 'support/step-06-contrast-curve')
 
-    d = R('cnn'); fig, axs = plt.subplots(1, 2, figsize=SIZE, sharey=True); head(fig, 'Precision collapses when planets are rare and speckles are new', 'Assuming 1 planet per 100 tested positions. Planets at 10⁻⁸, 10 hours, simplified model')
+    d = R('cnn'); fig, axs = plt.subplots(1, 2, figsize=SIZE, sharey=True); head(fig, 'Precision collapses when planets are rare and speckles are strong', 'Assuming 1 planet per 100 tested positions. Planets at 10⁻⁸, 10 hours, simplified model')
     for ax, k in zip(axs, d['results']):
         for m, col in (('CNN', BLUE), ('matched filter', ORANGE)):
             q = d['results'][k][m]; ax.plot(q['recall'], q['precision'], color=col, label={'CNN': 'small neural network', 'matched filter': 'classical matched filter'}[m])
-        ax.set_title({'in distribution': 'Same speckles as in training'}.get(k, 'Speckles never seen in training'), loc='left', fontsize=16, color=INK); ax.set_xlabel('recall'); ax.set_ylim(0, 1); ax.set_xlim(0, 1)
+        ax.set_title({'in distribution': 'Same kind of speckles as in training'}.get(k, 'A new and stronger kind of speckles'), loc='left', fontsize=16, color=INK); ax.set_xlabel('recall'); ax.set_ylim(0, 1); ax.set_xlim(0, 1)
     axs[0].legend(fontsize=13); axs[0].set_ylabel('precision'); fig.subplots_adjust(.08, .12, .97, .79, wspace=.08); save(fig, 'support/step-08-precision-recall', None)
 
-    I = np.load('results/planA_images.npz'); fig, axs = plt.subplots(1, 2, figsize=SIZE); head(fig, 'Official simulator: the planet survives the subtraction', '500 seconds of simulated photon counting frames, planet at 10⁻⁷. Color scale in flux ratio')
+    I = np.load('results/planA_images.npz'); fig, axs = plt.subplots(1, 2, figsize=SIZE); head(fig, 'Public Roman simulator: the planet survives the subtraction', '500 seconds of simulated photon counting frames, planet at 10⁻⁷. Color scale in flux ratio')
     for ax, k, n in zip(axs, ('target', 'residual'), ('Target star', 'After subtracting the reference star')):
         im = ax.imshow(I[k][24:77, 24:77], cmap=SKY, vmin=-2e-8, vmax=1.2e-7, origin='lower'); ax.set_title(n, loc='left', fontsize=16, color=INK); ax.set_xticks([]); ax.set_yticks([]); ax.grid(False); [s.set_visible(False) for s in ax.spines.values()]
         ax.set_facecolor('#06101f'); ax.add_patch(plt.Circle((34 - 24, 50 - 24), 3.2, fill=False, ec=ORANGE, lw=2.4))

@@ -25,6 +25,8 @@ results: .venv/ok data/apodizer.npz
 	$(PY) -m sim.run steps
 	$(PY) -m sim.run grid
 	$(PY) -m sim.run curve
+	$(PY) -m sim.drift_check
+	$(PY) -m sim.detect
 	$(PY) -m sim.run cnn
 	$(PY) -m sim.planets
 	$(PY) planA/reduce.py

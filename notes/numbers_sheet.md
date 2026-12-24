@@ -55,9 +55,9 @@ Checked on 2026-12-24. **Status:** V = verified on the linked source. S = second
 | Mean starlight 3 to 9 lambda/D: 4.7e-4 bare, 1.4e-7 perfect masks, 3.3e-6 with 3 nm errors | sandbox |
 | Dark hole 3.1e-6 to 4.4e-8. Floor with a perfect model: 2.2e-10 in one color, 2.9e-8 in a 10% band. Color is the main limit, because we have one mirror | sandbox |
 | 5 sigma limit, 6 to 9 lambda/D, V = 5, 10 h: 1.2 to 2.2e-8 plain, 1.6 to 3.5e-8 with the small sample correction ([Mawet 2014](https://arxiv.org/abs/1407.2247)) | sandbox |
-| From 10 to 100 h the noise falls only 1.13, 1.09 and 1.19 times at 3, 6 and 9 lambda/D | sandbox |
-| Detection probability in 10 h at 6 and 9 lambda/D: 1e-7 100% and 100%, 3e-8 99% and 100%, 1e-8 5% and 56% (45% in a second build), 3e-9 under 1% | sandbox, one false alarm in 1,000 per position (**not** 5 sigma) |
-| Network against filter: 14% and 2% found at 1 in 1,000; area under the curve 0.956 and 0.951. New speckles: 0.795 and 0.786 | sandbox, 1e-8, 10 h |
+| From 10 to 100 h the noise falls 1.03 to 1.20 times if speckles repeat, 3.4 to 3.6 times if they keep changing. **Always quote both** | sandbox |
+| Planets found in 10 h at 6 and 9 lambda/D: 1e-7 100% and 100%, 3e-8 99% and 100%, 1e-8 4% (2 to 9) and 54% (43 to 62), 3e-9 1% or less. In 100 h, 1e-8 at 6 lambda/D: 6% if speckles repeat, 100% if they change | sandbox, one false alarm in 1,000 per position (**not** 5 sigma) |
+| Planets found at 1 false alarm in 1,000: calibrated filter 21% (19 to 25), network 14% (9 to 22). Area under the curve 0.952 and 0.956. New, stronger speckles: 0.785 and 0.795, false alarms up 10 times and 4.6 times | sandbox, 1e-8, 10 h |
 | A 1e-7 planet recovered at 0.90e-7, S/N 9.5 (6.8 sigma after small sample correction), 500 s | corgisim |
 | Known giants on the map: 35. Brightest estimates: Upsilon Andromedae d 5.8e-9, 14 Herculis b 4.5e-9, Epsilon Eridani b 2.9e-9 | albedo assumed |
 

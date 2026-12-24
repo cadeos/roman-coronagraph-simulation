@@ -2,7 +2,7 @@
 
 Simulation, figures, registered predictions and writer notes. The story itself is not here: the author writes it.
 
-**Start with** `OUTLINE.md`, then `notes/numbers_sheet.md`, `notes/draft_notes.md`, `notes/figure_captions.md` and `notes/what_this_cannot_tell_you.md`.
+**Start with** `OUTLINE.md` and `notes/simulation_for_the_editor.md`, then `notes/numbers_sheet.md`, `notes/draft_notes.md`, `notes/figure_captions.md` and `notes/what_this_cannot_tell_you.md`.
 
 ## Two simulations
 
@@ -17,7 +17,7 @@ Needs `uv`, `make` and about 1 GB for the Python environment.
 make
 ```
 
-This installs the pinned environment, runs the tests, all sandbox stages and draws every figure. `WORKERS=4 make` limits the parallel processes. It takes about 10 minutes on a 10 core Mac. A clean clone rebuilt this way gave the same numbers. Plan A's small outputs are stored in `data/planA/`, so `make` needs neither the official simulator nor its data.
+This installs the pinned environment, runs the tests, all sandbox stages and draws every figure. `WORKERS=4 make` limits the parallel processes. It takes about 15 minutes on a 10 core Mac. Plan A's small outputs are stored in `data/planA/`, so `make` needs neither the official simulator nor its data.
 
 To recompute Plan A from zero (about 1 GB more, pinned downloads with checksums):
 
@@ -46,6 +46,8 @@ Of the community material, corgisim's installation test and its first tutorial (
 ## Predictions
 
 `predictions/PREREG_2026-12-24.md` and its JSON twin, tagged `prereg-2026-12-24`. `make` never rewrites them. `predictions/make_prereg.py` is the script that produced the JSON.
+
+A later review found that one of our own results was circular: see `predictions/ADDENDUM_2026-12-24.md`.
 
 ## Data
 

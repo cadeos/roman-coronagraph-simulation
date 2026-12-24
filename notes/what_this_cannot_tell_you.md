@@ -21,7 +21,8 @@ The two agree that the raw contrast is a few times 1e-8. That is partly a coinci
 ## Not modelled, or only assumed
 
 * **Hardware performance.** Mirror drift, dead actuators, mask defects, contamination, radiation damage building up over the years.
-* **Real speckle stability.** Our drift is 40 smooth random shapes, 100 pm rms, correlated between visits. We tuned it so the 10 h noise is of the order of the official budget. At 6 to 9 lambda/D, 30 pm makes the limits 1.6 to 2.3 times better and 300 pm makes them 5 to 5.7 times worse (`results/curve.json`). This single number decides most of what the sandbox says beyond a few hours.
+* **Real speckle stability.** Our drift is 40 smooth random shapes, 100 pm rms, correlated between visits. We tuned it so the 10 h noise is of the order of the official budget. At 6 to 9 lambda/D, 30 pm makes the limits 1.6 to 2.3 times better and 300 pm makes them 5 to 5.7 times worse (`results/curve.json`). This number decides most of what the sandbox says beyond a few hours.
+* **Whether speckles repeat or keep changing.** This is the deepest limit. If they repeat, going from 10 to 100 hours improves the noise by 3% to 20%. If they keep changing, it improves 3.4 to 3.6 times. We choose which one happens, so the model cannot say which one is true for Roman (`results/drift_check.json`, `predictions/ADDENDUM_2026-12-24.md`).
 * **Thermal drifts and pointing.** No thermal model, no jitter, no effect of rolling the telescope or slewing between stars.
 * **The detector.** Cosmic rays, traps, flat field errors and gain drifts are absent. The public detector simulator also adds, by default, spurious charge in the gain register: we measured about 0.05 false counts per pixel per frame against the 0.006 per frame we use. With it, photon noise at short exposures would be up to about 30% higher.
 * **Calibration errors.** The flux scale is exact in both simulations.
@@ -30,18 +31,21 @@ The two agree that the raw contrast is a few times 1e-8. That is partly a coinci
 
 ## Limits of the statistics
 
-* The detection table uses a false alarm rate of 1 in 1,000 **per tested position**. The requirement uses 5 sigma, about 3 in 10 million for Gaussian noise. The table is therefore easier than Roman's test and the two must not be compared cell by cell.
+* The detection map uses a false alarm rate of 1 in 1,000 **per tested position**. The requirement uses 5 sigma, about 3 in 10 million for Gaussian noise. The table is therefore easier than Roman's test and the two must not be compared cell by cell.
 * The threshold comes from 40,000 planet-free simulations. A real observer does not have those. The tails are heavier than Gaussian: the 1 in 1,000 threshold sits at 5.2 to 5.9 sigma at 3 lambda/D, near 3.9 at 6 and near 3.6 at 9. Gaussian noise would give 3.1.
-* Only 16 different dark holes stand behind the grid. The intervals cover counting error, not the spread between optical systems.
+* Only 16 different dark holes stand behind the detection map. The intervals in figure 4 resample whole dark holes, so they include the spread between optical systems. The Wilson intervals in `results/grid.json` do not, and are too narrow.
+* The planet's position and image shape are known exactly in every test. A real search knows neither.
 * **The 3 lambda/D column at 1e-7 is fragile.** We rebuilt everything with a mask that differed by one part in 100,000. Of 75 cells, 71 moved by 5 points or less. But the 1 hour cell went from 4% to 36% and the 3 hour cell from 31% to 84%, because one bright dark hole sets the threshold there. Also, 1e-8 at 9 lambda/D and 10 hours went from 56% to 45%. Do not quote these cells as precise numbers. The shape of the map did not change.
 * One of the 16 holes is about twice as bright as the others and contributes to those tails. It was kept.
 
 ## Limits of the neural network test
 
 * Trained and tested on the same simulator. **Nothing here says it would work on real data.**
-* Trained on 10 dark holes, tested on 6 it had never seen, at one contrast (1e-8) and one exposure (10 h).
-* At home it finds 14% of planets at 1 false alarm in 1,000, against 2% for the matched filter. With new speckle statistics both areas under the curve fall to about 0.79, and the network's false alarms at the frozen threshold rise 4.6 times, against 1.5 times for the matched filter. The filter still finds fewer planets. The network is ahead on detections and behind on keeping its promise about false alarms.
-* The second build with a slightly different mask gives the same picture: 16% against 3% found, and false alarms up 5.0 times against 2.1 times.
+* Trained on 10 dark holes, tested on 6 it had never seen, at one contrast (1e-8) and one exposure (10 h). Six is few: intervals resample whole holes.
+* **No winner.** At 1 false alarm in 1,000 the calibrated filter finds 21% (19 to 25) and the network 14% (9 to 22). At 1 in 100 they find 53% and 54%.
+* The new speckles have rougher shapes and three times more drift. With them, at the old thresholds, one false alarm in 1,000 becomes about 10 for the filter and 5 for the network. The threshold is what breaks.
+* A network retrained on the new speckles scores the same (area under the curve 0.798 against 0.795). So the drop shows a harder problem, and this test gives no sign that unfamiliarity itself hurts the network's ranking.
+* One small network, one training seed. A better one may do better.
 
 ## Limits of the end-to-end official case
 
