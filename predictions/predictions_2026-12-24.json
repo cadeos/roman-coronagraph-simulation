@@ -1,0 +1,323 @@
+{
+ "date": "2026-12-24",
+ "resolves_by": "2028-06-30",
+ "predictions": [
+  {
+   "id": "P1",
+   "confidence": 0.8,
+   "statement": "First published total raw contrast (coherent plus incoherent) of the narrow-field Band 1 dark hole, averaged over 6 to 9 lambda/D on a star of V <= 3, lies between 1e-8 and 1e-7. Central value 3e-8.",
+   "false_if": "value outside 1e-8 to 1e-7"
+  },
+  {
+   "id": "P2",
+   "confidence": 0.75,
+   "statement": "First published 5-sigma point-source flux-ratio limit after subtraction, 6 to 9 lambda/D, Band 1, star of V about 5, at least 10 h on target, lies between 1e-8 and 6e-8.",
+   "false_if": "value outside 1e-8 to 6e-8 at every separation in the annulus"
+  },
+  {
+   "id": "P3",
+   "confidence": 0.7,
+   "statement": "At 6 lambda/D the 5-sigma limit improves by less than a factor 2 when the exposure on the same star grows from about 10 h to about 100 h (pure photon noise would give 3.2).",
+   "false_if": "published improvement of a factor 2 or more for a tenfold exposure"
+  },
+  {
+   "id": "P4",
+   "confidence": 0.85,
+   "statement": "The published 5-sigma limit at 3 to 3.5 lambda/D is at least 2 times worse than the median limit at 6 to 9 lambda/D in the same data set.",
+   "false_if": "ratio below 2"
+  },
+  {
+   "id": "P5",
+   "confidence": 0.75,
+   "statement": "In the 6 to 9 lambda/D annulus, reference and roll subtraction turn total raw contrast into 1-sigma flux-ratio noise with a gain between 5 and 30.",
+   "false_if": "gain outside 5 to 30"
+  },
+  {
+   "id": "P6",
+   "confidence": 0.85,
+   "statement": "No peer-reviewed or arXiv detection at 5 sigma or more of a point source with measured Band 1 flux ratio of 3e-9 or fainter, from data taken before 2027-07-01.",
+   "false_if": "one such detection is published"
+  }
+ ],
+ "simulation_values": {
+  "five_sigma_gauss_6_9_10h": [
+   1.1798080024661965e-08,
+   2.195758632155134e-08
+  ],
+  "five_sigma_small_sample_6_9_10h": [
+   1.5814406824505278e-08,
+   3.490970223912115e-08
+  ],
+  "noise_gain_10h_to_100h": {
+   "3.0": 1.1256269881547272,
+   "6.0": 1.0852738090272893,
+   "9.0": 1.194212243651957
+  },
+  "noise_ratio_3_over_6_and_9_at_10h": [
+   3.229035314966474,
+   5.497895394224016
+  ],
+  "detection_probability": {
+   "1e-07 at 6 l/D, 1 h": [
+    1.0,
+    0.9904873594003194,
+    1.0
+   ],
+   "3e-08 at 6 l/D, 1 h": [
+    0.7825,
+    0.7394863393745473,
+    0.820139018686633
+   ],
+   "1e-08 at 6 l/D, 1 h": [
+    0.0125,
+    0.005350671853550634,
+    0.02892415273113802
+   ],
+   "3e-09 at 6 l/D, 1 h": [
+    0.005,
+    0.0013722242215711469,
+    0.018045289972112716
+   ],
+   "1e-09 at 6 l/D, 1 h": [
+    0.0,
+    0.0,
+    0.009512640599680667
+   ],
+   "1e-07 at 9 l/D, 1 h": [
+    1.0,
+    0.9904873594003194,
+    1.0
+   ],
+   "3e-08 at 9 l/D, 1 h": [
+    0.9775,
+    0.9577968763972683,
+    0.9881185518300367
+   ],
+   "1e-08 at 9 l/D, 1 h": [
+    0.0525,
+    0.03459126500804263,
+    0.07892254832867157
+   ],
+   "3e-09 at 9 l/D, 1 h": [
+    0.0025,
+    0.00044143642943440895,
+    0.014023640967247855
+   ],
+   "1e-09 at 9 l/D, 1 h": [
+    0.0025,
+    0.00044143642943440895,
+    0.014023640967247855
+   ],
+   "1e-07 at 6 l/D, 3 h": [
+    1.0,
+    0.9904873594003194,
+    1.0
+   ],
+   "3e-08 at 6 l/D, 3 h": [
+    0.9375,
+    0.9093652829110908,
+    0.9573111565641887
+   ],
+   "1e-08 at 6 l/D, 3 h": [
+    0.0225,
+    0.011881448169963291,
+    0.04220312360273175
+   ],
+   "3e-09 at 6 l/D, 3 h": [
+    0.0025,
+    0.00044143642943440895,
+    0.014023640967247855
+   ],
+   "1e-09 at 6 l/D, 3 h": [
+    0.0,
+    0.0,
+    0.009512640599680667
+   ],
+   "1e-07 at 9 l/D, 3 h": [
+    1.0,
+    0.9904873594003194,
+    1.0
+   ],
+   "3e-08 at 9 l/D, 3 h": [
+    1.0,
+    0.9904873594003194,
+    1.0
+   ],
+   "1e-08 at 9 l/D, 3 h": [
+    0.2125,
+    0.17524287819884765,
+    0.2552268901459687
+   ],
+   "3e-09 at 9 l/D, 3 h": [
+    0.005,
+    0.0013722242215711469,
+    0.018045289972112716
+   ],
+   "1e-09 at 9 l/D, 3 h": [
+    0.005,
+    0.0013722242215711469,
+    0.018045289972112716
+   ],
+   "1e-07 at 6 l/D, 10 h": [
+    1.0,
+    0.9904873594003194,
+    1.0
+   ],
+   "3e-08 at 6 l/D, 10 h": [
+    0.9925,
+    0.9781838919722998,
+    0.9974461570370148
+   ],
+   "1e-08 at 6 l/D, 10 h": [
+    0.0475,
+    0.030616832107668652,
+    0.07299210763504237
+   ],
+   "3e-09 at 6 l/D, 10 h": [
+    0.0025,
+    0.00044143642943440895,
+    0.014023640967247855
+   ],
+   "1e-09 at 6 l/D, 10 h": [
+    0.0,
+    0.0,
+    0.009512640599680667
+   ],
+   "1e-07 at 9 l/D, 10 h": [
+    1.0,
+    0.9904873594003194,
+    1.0
+   ],
+   "3e-08 at 9 l/D, 10 h": [
+    1.0,
+    0.9904873594003194,
+    1.0
+   ],
+   "1e-08 at 9 l/D, 10 h": [
+    0.5575,
+    0.5085070928349432,
+    0.6053989534960934
+   ],
+   "3e-09 at 9 l/D, 10 h": [
+    0.0075,
+    0.0025538429629852373,
+    0.02181610802770022
+   ],
+   "1e-09 at 9 l/D, 10 h": [
+    0.0025,
+    0.00044143642943440895,
+    0.014023640967247855
+   ],
+   "1e-07 at 6 l/D, 30 h": [
+    1.0,
+    0.9904873594003194,
+    1.0
+   ],
+   "3e-08 at 6 l/D, 30 h": [
+    0.9975,
+    0.9859763590327523,
+    0.9995585635705656
+   ],
+   "1e-08 at 6 l/D, 30 h": [
+    0.06,
+    0.0406476805246611,
+    0.0877234432030579
+   ],
+   "3e-09 at 6 l/D, 30 h": [
+    0.005,
+    0.0013722242215711469,
+    0.018045289972112716
+   ],
+   "1e-09 at 6 l/D, 30 h": [
+    0.0,
+    0.0,
+    0.009512640599680667
+   ],
+   "1e-07 at 9 l/D, 30 h": [
+    1.0,
+    0.9904873594003194,
+    1.0
+   ],
+   "3e-08 at 9 l/D, 30 h": [
+    1.0,
+    0.9904873594003194,
+    1.0
+   ],
+   "1e-08 at 9 l/D, 30 h": [
+    0.6475,
+    0.5994796194705074,
+    0.6927141515525868
+   ],
+   "3e-09 at 9 l/D, 30 h": [
+    0.0125,
+    0.005350671853550634,
+    0.02892415273113802
+   ],
+   "1e-09 at 9 l/D, 30 h": [
+    0.0,
+    0.0,
+    0.009512640599680667
+   ],
+   "1e-07 at 6 l/D, 100 h": [
+    1.0,
+    0.9904873594003194,
+    1.0
+   ],
+   "3e-08 at 6 l/D, 100 h": [
+    1.0,
+    0.9904873594003194,
+    1.0
+   ],
+   "1e-08 at 6 l/D, 100 h": [
+    0.0375,
+    0.022854824841380277,
+    0.06094436771332434
+   ],
+   "3e-09 at 6 l/D, 100 h": [
+    0.0025,
+    0.00044143642943440895,
+    0.014023640967247855
+   ],
+   "1e-09 at 6 l/D, 100 h": [
+    0.0,
+    0.0,
+    0.009512640599680667
+   ],
+   "1e-07 at 9 l/D, 100 h": [
+    1.0,
+    0.9904873594003194,
+    1.0
+   ],
+   "3e-08 at 9 l/D, 100 h": [
+    1.0,
+    0.9904873594003194,
+    1.0
+   ],
+   "1e-08 at 9 l/D, 100 h": [
+    0.6575,
+    0.6096937475435954,
+    0.7023097706675051
+   ],
+   "3e-09 at 9 l/D, 100 h": [
+    0.0,
+    0.0,
+    0.009512640599680667
+   ],
+   "1e-09 at 9 l/D, 100 h": [
+    0.0,
+    0.0,
+    0.009512640599680667
+   ]
+  },
+  "dark_hole_mean_contrast_coherent": 4.419034854583819e-08,
+  "dark_hole_6_9_coherent": 2.6180164246533654e-08
+ },
+ "requirement_met": "a published measurement or limit with S/N >= 5 at flux ratio <= 1e-7, 6 to 9 lambda/D from a star of V_AB <= 5, centre wavelength <= 600 nm, bandwidth >= 10%, with the noise estimator stated",
+ "already_known": [
+  "NASA, 2026-12-22: starlight suppressed by more than 1e7 on 11 Ursae Minoris, threshold requirement announced as achieved",
+  "NASA, 2026-12-07: Beta Carinae dark-hole video",
+  "Commissioning data (EXCAM images) public on MAST since 2026-12-08"
+ ],
+ "not_looked_at": "No flight data file has been downloaded or opened for this work.",
+ "confidence_note": "Confidences are judgement, not simulation output."
+}
