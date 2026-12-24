@@ -8,6 +8,8 @@ To explain how a coronagraph hides a star, and to find out **which assumption de
 
 ## What it is
 
+Figure numbers here are those of this repository. In the story file: 2 is figure 1, 3 is figure 2, 1 is figure 3, while 4 and 5 keep their number. Figure 6 is not used.
+
 * **Figure 2** uses corgisim, the public simulator made for Roman's coronagraph, with mirror settings supplied with it. No camera noise.
 * **Figures 3, 4 and 5** use a small model written for this story. It has one flexible mirror where Roman has two, a different mask, and clears half of the field. It is a teaching model and **not Roman's design**.
 * **Figures 1 and 6** are not simulations. They use published values and a simple reflected light formula with an assumed albedo.
