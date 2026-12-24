@@ -41,6 +41,7 @@ The two agree that the raw contrast is a few times 1e-8. That is partly a coinci
 * Trained and tested on the same simulator. **Nothing here says it would work on real data.**
 * Trained on 10 dark holes, tested on 6 it had never seen, at one contrast (1e-8) and one exposure (10 h).
 * At home it finds 14% of planets at 1 false alarm in 1,000, against 2% for the matched filter. With new speckle statistics both areas under the curve fall to about 0.79, and the network's false alarms at the frozen threshold rise 4.6 times, against 1.5 times for the matched filter. The filter still finds fewer planets. The network is ahead on detections and behind on keeping its promise about false alarms.
+* The second build with a slightly different mask gives the same picture: 16% against 3% found, and false alarms up 5.0 times against 2.1 times.
 
 ## Limits of the end-to-end official case
 

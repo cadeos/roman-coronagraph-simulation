@@ -17,7 +17,7 @@ Needs `uv`, `make` and about 1 GB for the Python environment.
 make
 ```
 
-This installs the pinned environment, runs the tests, all sandbox stages and draws every figure. `WORKERS=4 make` limits the parallel processes. Plan A's small outputs are stored in `data/planA/`, so `make` needs neither the official simulator nor its data.
+This installs the pinned environment, runs the tests, all sandbox stages and draws every figure. `WORKERS=4 make` limits the parallel processes. It takes about 10 minutes on a 10 core Mac. A clean clone rebuilt this way gave the same numbers. Plan A's small outputs are stored in `data/planA/`, so `make` needs neither the official simulator nor its data.
 
 To recompute Plan A from zero (about 1 GB more, pinned downloads with checksums):
 
