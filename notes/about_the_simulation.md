@@ -1,4 +1,4 @@
-# The simulation, for the editor
+# About the simulation
 
 One page to check the simulated part of *The Telescope That Carries Its Own Eclipse*. Every number is in `notes/numbers_sheet.md`, every limit in `notes/what_this_cannot_tell_you.md`.
 
@@ -8,7 +8,7 @@ To explain how a coronagraph hides a star, and to find out **which assumption de
 
 ## What it is
 
-Figure numbers here are those of this repository. In the story file: 2 is figure 1, 3 is figure 2, 1 is figure 3, while 4 and 5 keep their number. Figure 6 is not used.
+Figure numbers here are those of this repository. In the story, figure 2 comes first, figure 3 second, figure 1 fourth, figure 4 fifth and figure 5 sixth. The third image of the story is NASA's. Figure 6 is not used.
 
 * **Figure 2** uses corgisim, the public simulator made for Roman's coronagraph, with mirror settings supplied with it. No camera noise.
 * **Figures 3, 4 and 5** use a small model written for this story. It has one flexible mirror where Roman has two, a different mask, and clears half of the field. It is a teaching model and **not Roman's design**.
@@ -34,7 +34,7 @@ Figure numbers here are those of this repository. In the story file: 2 is figure
 
 ## Mistakes we found in our own work
 
-Kept here because an editor should know, and because they are good material.
+Kept here because a reader should know.
 
 * **The exposure result was circular.** We reported that ten times more time improves the limit by 9% to 19%. The model was built so that speckles repeat. With changing speckles the gain is about 3.5 times.
 * **The neural network's win came from a weak opponent.** It found 14% of planets against 2% for the classical filter. The filter had not been told that noise grows close to the star, which is standard practice. With that fixed it finds 21% (19 to 25), and the network 14% (9 to 22).
